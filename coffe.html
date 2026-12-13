@@ -1,0 +1,186 @@
+!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Coffee Sejuta Kenangan</title>
+<meta name="claude:search" content="Toko kopi online bernama Coffee Sejuta Kenangan. Pengunjung memilih menu kopi, matcha, non-kopi dan makanan, memasukkan ke keranjang, lalu memilih pembayaran seperti QRIS, e-wallet, transfer bank atau bayar di kasir. Tampilan bergaya foto polaroid dengan warna hangat, mirip kafe estetik atau menu digital.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2E3DA;--card:#FFFAF5;--ink:#3A2218;--mute:#8A6F62;--matcha:#6F8A52;--caramel:#C4803F;--line:#E3CFC3;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241812;--card:#33241C;--ink:#F5E6DA;--mute:#B89C8C;--matcha:#9DB87E;--caramel:#E0A060;--line:#4A362B;--on:#241812}}
+:root[data-theme="dark"]{--bg:#241812;--card:#33241C;--ink:#F5E6DA;--mute:#B89C8C;--matcha:#9DB87E;--caramel:#E0A060;--line:#4A362B;--on:#241812}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 'DM Sans',system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--caramel);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{padding:64px 0 36px}
+.hero h1{font:400 clamp(44px,9vw,92px)/.95 'DM Serif Display',serif;margin:0 0 16px;letter-spacing:-.01em}
+.hero p{max-width:460px;color:var(--mute);margin:0 0 24px;font-size:18px}
+.hand{font-family:'Caveat',cursive;font-weight:700}
+.hero .tag{font-size:26px;color:var(--caramel);transform:rotate(-2deg);display:inline-block;margin-bottom:6px}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px 26px;font-weight:700}
+.btn:hover{background:var(--caramel)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0 20px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.tab{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:8px 18px;white-space:nowrap;font-weight:500}
+.tab[aria-pressed="true"]{background:var(--matcha);border-color:var(--matcha);color:var(--on)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 22px;padding:8px 0 120px}
+.pol{background:var(--card);padding:12px 12px 16px;border-radius:6px;box-shadow:0 10px 24px rgba(58,34,24,.14);transform:rotate(var(--r));transition:transform .25s}
+.pol:hover{transform:rotate(0) translateY(-4px)}
+.pic{aspect-ratio:1/.9;border-radius:3px;display:grid;place-items:center;overflow:hidden}
+.pic svg{width:62%}.pic .em{font-size:72px}
+.cap{font-size:21px;color:var(--mute);line-height:1.1;margin:10px 0 4px;min-height:46px}
+.pol h3{font:400 21px/1.15 'DM Serif Display',serif;margin:0}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.price{font-weight:700}
+.add{background:var(--matcha);color:var(--on);border:0;border-radius:999px;padding:7px 16px;font-weight:700}
+.add:active{transform:scale(.94)}
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:14px 22px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:10}
+.fab b{background:var(--caramel);color:#fff;border-radius:999px;padding:1px 9px;margin-left:6px}
+.shade{position:fixed;inset:0;background:rgba(30,15,10,.5);opacity:0;pointer-events:none;transition:.25s;z-index:20}
+.shade.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);background:var(--bg);z-index:30;transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top,0px)) 20px calc(18px + env(safe-area-inset-bottom,0px))}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center}
+.dh h2{font:400 28px 'DM Serif Display',serif;margin:0}
+.x{background:none;border:0;font-size:28px;line-height:1}
+.body{flex:1;overflow-y:auto;margin:14px 0}
+.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.item .n{flex:1}.item small{color:var(--mute);display:block}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--card)}
+.empty{text-align:center;color:var(--mute);padding:50px 10px;font-size:22px}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:700;margin-bottom:12px}
+.full{width:100%;padding:14px}
+label.f{display:block;font-weight:700;margin:14px 0 6px}
+input[type=text]{width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:9px 14px;cursor:pointer;font-weight:500}
+.opt:has(input:checked){border-color:var(--matcha);background:color-mix(in srgb,var(--matcha) 18%,var(--card))}
+.opt input{accent-color:var(--matcha)}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pay .opt{font-size:14px}
+.pg{font-size:13px;color:var(--mute);margin:12px 0 4px}
+.ok{text-align:center;padding-top:10px}
+.ok h2{font:400 32px 'DM Serif Display',serif;margin:6px 0}
+.ok .hand{font-size:26px;color:var(--caramel)}
+.ok svg{width:170px;background:#fff;padding:8px;border-radius:10px;margin:10px 0}
+.code{font:700 22px monospace;background:var(--card);border-radius:10px;padding:8px 14px;display:inline-block;margin:6px 0}
+footer{text-align:center;color:var(--mute);padding:0 20px 90px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="wrap hero">
+  <div class="hand tag">sejak hari pertama kita ngopi bareng</div>
+  <h1>Coffee<br>Sejuta Kenangan</h1>
+  <p>Kopi, matcha, dan camilan hangat untuk setiap cerita yang ingin kamu simpan. Pesan sekarang, bayar dengan cara apa pun.</p>
+  <button class="btn" onclick="document.getElementById('menu').scrollIntoView()">Lihat menu</button>
+</header>
+
+<main class="wrap" id="menu">
+  <div class="tabs" id="tabs" role="group" aria-label="Kategori menu"></div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer><span class="hand" style="font-size:24px">Terima kasih sudah singgah.</span><br>Coffee Sejuta Kenangan, buka setiap hari 08.00 sampai 22.00</footer>
+
+<button class="fab" id="fab" onclick="openCart()" aria-label="Buka keranjang">Keranjang <b id="cnt">0</b></button>
+<div class="shade" id="shade" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="Keranjang belanja">
+  <div class="dh"><h2 id="dt">Keranjang</h2><button class="x" onclick="closeCart()" aria-label="Tutup">&times;</button></div>
+  <div class="body" id="dbody"></div>
+  <div id="dfoot"></div>
+</aside>
+
+<script>
+const MENU=[
+{id:1,c:'kopi',n:'Kopi Susu Kenangan',p:22000,k:'Manis seperti obrolan pertama',col:['#B98A62','#5A3320']},
+{id:2,c:'kopi',n:'Es Kopi Gula Aren',p:23000,k:'Teman sore di teras',col:['#C79A6C','#3E2316']},
+{id:3,c:'kopi',n:'Americano',p:18000,k:'Pahit yang bikin jujur',col:['#6B4A38','#24140D']},
+{id:4,c:'kopi',n:'Cafe Latte',p:25000,k:'Lembut, seperti pelukan',col:['#E4C9A8','#7A4B2E']},
+{id:5,c:'kopi',n:'Cappuccino',p:25000,k:'Busa tebal, hati tenang',col:['#F0DCC2','#8A5A3B']},
+{id:6,c:'kopi',n:'Caramel Macchiato',p:28000,k:'Manis yang bertahan lama',col:['#E2B070','#8A4F22']},
+{id:7,c:'matcha',n:'Matcha Latte',p:28000,k:'Hijau, adem, pelan-pelan',col:['#C9DDA6','#6F8A52']},
+{id:8,c:'matcha',n:'Matcha Cloud',p:30000,k:'Awan krim di atas hijau',col:['#F4F1E2','#7C9858']},
+{id:9,c:'matcha',n:'Strawberry Matcha',p:32000,k:'Pink bertemu hijau',col:['#F2A7B5','#8FAA6A']},
+{id:10,c:'matcha',n:'Matcha Affogato',p:30000,k:'Es krim meleleh, cerita menetap',col:['#E5EBC8','#5E7A44']},
+{id:11,c:'nonkopi',n:'Coklat Hangat',p:24000,k:'Untuk hari yang berat',col:['#A66B4B','#4A2619']},
+{id:12,c:'nonkopi',n:'Teh Tarik',p:20000,k:'Ditarik, bukan ditinggal',col:['#D9A66C','#8B5428']},
+{id:13,c:'nonkopi',n:'Lychee Tea',p:22000,k:'Segar, ringan, sedikit manis',col:['#FBE3E0','#E9A9A0']},
+{id:14,c:'makanan',n:'Croissant Butter',p:20000,k:'Renyah di luar, hangat di dalam',e:'🥐',bg:'#F5D9A8'},
+{id:15,c:'makanan',n:'Roti Bakar Coklat Keju',p:18000,k:'Kenangan anak kos',e:'🍞',bg:'#EAC9A0'},
+{id:16,c:'makanan',n:'Pisang Goreng Madu',p:17000,k:'Rumah, di setiap gigitan',e:'🍌',bg:'#F3DE9B'},
+{id:17,c:'makanan',n:'Basque Cheesecake',p:28000,k:'Gosong sedikit, bahagia banyak',e:'🍰',bg:'#F2C9C0'}];
+const CATS=[['semua','Semua'],['kopi','Kopi'],['matcha','Matcha'],['nonkopi','Non-Kopi'],['makanan','Makanan']];
+const DANA_NO='085194319966';
+const PAYS=[['DANA','Transfer ke nomor DANA toko','e']];
+let cat='semua',cart={},view='cart',order=null;
+const rp=n=>'Rp'+n.toLocaleString('id-ID');
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function glass(a,b){return `<svg viewBox="0 0 100 130" aria-hidden="true"><path d="M30 6q4-4 8 0q4 4 8 0q4-4 8 0" fill="none" stroke="${b}" stroke-opacity=".35" stroke-width="3" stroke-linecap="round" transform="translate(5 0)"/><path d="M18 30h64l-7 88q-1 8-9 8H34q-8 0-9-8z" fill="${a}"/><path d="M21 58h58l-4 60q-1 8-9 8H34q-8 0-9-8z" fill="${b}"/><path d="M14 30h72" stroke="${b}" stroke-width="6" stroke-linecap="round"/></svg>`}
+function renderTabs(){$('tabs').innerHTML=CATS.map(([k,l])=>`<button class="tab" aria-pressed="${k===cat}" onclick="cat='${k}';renderTabs();renderGrid()">${l}</button>`).join('')}
+function renderGrid(){
+  $('grid').innerHTML=MENU.filter(m=>cat==='semua'||m.c===cat).map((m,i)=>{
+    const pic=m.e?`<div class="pic" style="background:${m.bg}"><span class="em">${m.e}</span></div>`:`<div class="pic" style="background:linear-gradient(160deg,${m.col[0]}55,${m.col[0]}22)">${glass(m.col[0],m.col[1])}</div>`;
+    const r=[-1.8,1.4,-.8,1.9][i%4];
+    return `<article class="pol" style="--r:${r}deg">${pic}<div class="cap hand">${m.k}</div><h3>${m.n}</h3><div class="row"><span class="price">${rp(m.p)}</span><button class="add" onclick="add(${m.id})" aria-label="Tambah ${m.n}">+ Tambah</button></div></article>`}).join('')}
+function add(id){cart[id]=(cart[id]||0)+1;sync();const f=$('fab');f.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:260})}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];sync();if(!Object.keys(cart).length)view='cart';drawer()}
+const lines=()=>Object.keys(cart).map(id=>({m:MENU.find(x=>x.id==id),q:cart[id]}));
+const total=()=>lines().reduce((s,l)=>s+l.m.p*l.q,0);
+function sync(){$('cnt').textContent=Object.values(cart).reduce((a,b)=>a+b,0);if($('drawer').classList.contains('on'))drawer()}
+function openCart(){view=order?'cart':view;drawer();$('drawer').classList.add('on');$('shade').classList.add('on')}
+function closeCart(){$('drawer').classList.remove('on');$('shade').classList.remove('on');if(view==='done'){view='cart';order=null}}
+function drawer(){
+  const b=$('dbody'),f=$('dfoot'),L=lines();
+  if(view==='cart'){
+    $('dt').textContent='Keranjang';
+    b.innerHTML=L.length?L.map(({m,q})=>`<div class="item"><div class="n"><b>${m.n}</b><small>${rp(m.p)}</small></div><div class="qty"><button onclick="chg(${m.id},-1)" aria-label="Kurangi">&minus;</button><b>${q}</b><button onclick="chg(${m.id},1)" aria-label="Tambah">+</button></div><b>${rp(m.p*q)}</b></div>`).join(''):`<div class="empty hand">Keranjangmu masih kosong.<br>Pilih menu favoritmu dulu ya.</div>`;
+    f.innerHTML=L.length?`<div class="tot"><span>Total</span><span>${rp(total())}</span></div><button class="btn full" onclick="view='pay';drawer()">Lanjut ke pembayaran</button>`:'';
+  }else if(view==='pay'){
+    $('dt').textContent='Pembayaran';
+    const groups={q:'Scan QR',e:'E-wallet',b:'Transfer bank',c:'Di tempat'};let last='';
+    const pays=PAYS.map(([n,s,g],i)=>{const h=g!==last?`<div class="pg" style="grid-column:1/-1">${groups[g]}</div>`:'';last=g;return h+`<label class="opt"><input type="radio" name="pay" value="${n}" ${i===0?'checked':''}><span>${n}${s?`<br><small>${s}</small>`:''}</span></label>`}).join('');
+    b.innerHTML=`<label class="f" for="nm">Nama pemesan</label><input type="text" id="nm" placeholder="Nama kamu" autocomplete="name"><label class="f">Pesanan</label><div class="opts"><label class="opt"><input type="radio" name="ty" value="Makan di tempat" checked>Makan di tempat</label><label class="opt"><input type="radio" name="ty" value="Bawa pulang">Bawa pulang</label><label class="opt"><input type="radio" name="ty" value="Antar ke alamat">Antar</label></div><label class="f">Metode pembayaran</label><div class="pay">${pays}</div>`;
+    f.innerHTML=`<div class="tot"><span>Total bayar</span><span>${rp(total())}</span></div><button class="btn full" onclick="place()">Bayar sekarang</button><button class="tab full" style="margin-top:8px;border-radius:999px" onclick="view='cart';drawer()">Kembali</button>`;
+  }else{
+    $('dt').textContent='Pesanan diterima';
+    const o=order;let det='';
+    if(o.g==='q')det=`<p>Scan QRIS ini dengan aplikasi pembayaran apa pun.</p>${qr(o.code)}`;
+    else if(o.g==='e'){const wa='https://wa.me/62'+DANA_NO.slice(1)+'?text='+encodeURIComponent('Halo Coffee Sejuta Kenangan, saya sudah bayar pesanan '+o.code+' sebesar '+rp(o.total)+' atas nama '+o.name);det=`<p>Kirim <b>${rp(o.total)}</b> lewat aplikasi DANA ke nomor:</p><div class="code">${DANA_NO}</div><br><button class="tab" onclick="copyNo(this)">Salin nomor</button><p>Tulis kode <b>${o.code}</b> di catatan transfer, lalu kirim bukti bayar.</p><a class="btn" style="display:inline-block;text-decoration:none" href="${wa}" target="_blank" rel="noopener">Kirim bukti bayar</a>`}
+    else if(o.g==='b')det=`<p>Transfer ke nomor ${esc(o.pay)}:</p><div class="code">8077 ${o.code.replace(/\D/g,'').padEnd(8,'0').slice(0,8)}</div>`;
+    else det=`<p>Tunjukkan kode pesanan ini ke kasir untuk membayar.</p>`;
+    b.innerHTML=`<div class="ok"><div class="hand">Terima kasih, ${esc(o.name)}!</div><h2>${rp(o.total)}</h2><div>${esc(o.type)} &middot; ${esc(o.pay)}</div><div class="code">${o.code}</div>${det}<p style="color:var(--mute);font-size:13px">Pesananmu mulai dibuat setelah pembayaran kami konfirmasi.</p></div>`;
+    f.innerHTML=`<button class="btn full" onclick="closeCart()">Selesai</button>`;
+  }
+}
+function copyNo(btn){
+  const ok=()=>{btn.textContent='Nomor tersalin';setTimeout(()=>btn.textContent='Salin nomor',1800)};
+  try{navigator.clipboard.writeText(DANA_NO).then(ok,()=>{btn.textContent=DANA_NO})}catch(e){btn.textContent=DANA_NO}
+}
+function place(){
+  const name=($('nm').value||'').trim()||'Sahabat kopi';
+  const pay=document.querySelector('input[name=pay]:checked').value;
+  const type=document.querySelector('input[name=ty]:checked').value;
+  const g=PAYS.find(p=>p[0]===pay)[2];
+  order={name,pay,type,g,total:total(),code:'CSK-'+Math.floor(10000+Math.random()*89999)};
+  cart={};sync();view='done';drawer();
+}
+function qr(seed){
+  let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;
+  const N=21;let s='';
+  const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#000"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#000"/>`;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+    if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))continue;
+    h=(h*1103515245+12345)>>>0;if((h>>16)&1)s+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#000"/>`}
+  return `<svg viewBox="0 0 21 21" role="img" aria-label="Kode QRIS contoh">${s}${fin(0,0)}${fin(14,0)}${fin(0,14)}</svg>`}
+renderTabs();renderGrid();
+</script>
+</body>
+</html>
